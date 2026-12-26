@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube UI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: white;
+            padding: 12px 20px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: red;
+        }
+
+        .search-bar {
+            display: flex;
+        }
+
+        .search-bar input {
+            padding: 8px;
+            width: 350px;
+            border: 1px solid #ccc;
+            border-radius: 20px 0 0 20px;
+        }
+
+        .search-bar button {
+            padding: 8px 15px;
+            border: 1px solid #ccc;
+            border-radius: 0 20px 20px 0;
+            cursor: pointer;
+        }
+
+        .profile {
+            background-color: purple;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        /* Sidebar */
+        nav {
+            position: fixed;
+            left: 0;
+            top: 60px;
+            width: 180px;
+            height: 100%;
+            background-color: white;
+            padding: 20px;
+        }
+
+        nav a {
+            display: block;
+            text-decoration: none;
+            color: black;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        nav a:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* Video Grid */
+        main {
+            margin-left: 200px;
+            margin-top: 70px;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .video-card {
+            background-color: white;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .video-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .video-card h3 {
+            font-size: 16px;
+            margin: 10px 0 5px 0;
+        }
+
+        .video-card p {
+            font-size: 14px;
+            color: #606060;
+            margin: 2px 0;
+        }
+
+        .video-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+            main {
+                margin-left: 0;
+                grid-template-columns: 1fr;
+            }
+            .search-bar input {
+                width: 130px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">▶️ YouTube</div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search">
+            <button>Search</button>
+        </div>
+        <div class="profile">T</div>
+    </header>
+
+    <nav>
+        <a href="#">🏠 Home</a>
+        <a href="#">⚡ Shorts</a>
+        <a href="#">📺 Subscriptions</a>
+        <a href="#">📚 Library</a>
+    </nav>
+
+    <main>
+        <div class="video-card">
+            <img src="https://picsum.photos/400/225?random=1" alt="Video">
+            <h3>Learn HTML in One Video</h3>
+            <p>Code With Taha</p>
+            <p>1M views • 2 days ago</p>
+        </div>
+
+        <div class="video-card">
+            <img src="https://picsum.photos/400/225?random=2" alt="Video">
+            <h3>CSS Full Course for Beginners</h3>
+            <p>Code With Taha</p>
+            <p>500K views • 5 days ago</p>
+        </div>
+
+        <div class="video-card">
+            <img src="https://picsum.photos/400/225?random=3" alt="Video">
+            <h3>Karachi Food Tour - Best Biryani</h3>
+            <p>Foodie Taha</p>
+            <p>2M views • 1 week ago</p>
+        </div>
+
+        <div class="video-card">
+            <img src="https://picsum.photos/400/225?random=4" alt="Video">
+            <h3>Cricket Highlights - Pak vs Ind</h3>
+            <p>Sports Zone</p>
+            <p>3M views • 3 days ago</p>
+        </div>
+
+        <div class="video-card">
+            <img src="https://picsum.photos/400/225?random=5" alt="Video">
+            <h3>AICT Lab 9 Explained</h3>
+            <p>Study With Me</p>
+            <p>100K views • 1 day ago</p>
+        </div>
+
+        <div class="video-card">
+            <img src="https://picsum.photos/400/225?random=6" alt="Video">
+            <h3>Top 10 Songs 2026</h3>
+            <p>Music World</p>
+            <p>800K views • 4 days ago</p>
+        </div>
+    </main>
+
+</body>
+</html>

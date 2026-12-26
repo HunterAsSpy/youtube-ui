@@ -1,0 +1,132 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f9f9f9;
+}
+
+/* Header - Flexbox */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    padding: 10px 20px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.logo img {
+    width: 110px;
+}
+
+.search-bar {
+    display: flex;
+}
+
+.search-bar input {
+    padding: 8px;
+    width: 350px;
+    border: 1px solid #ccc;
+    border-radius: 20px 0 0 20px;
+}
+
+.search-bar button {
+    padding: 8px 15px;
+    border: 1px solid #ccc;
+    border-radius: 0 20px 20px 0;
+    cursor: pointer;
+}
+
+.profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+/* Sidebar - Fixed on Left */
+nav {
+    position: fixed;
+    left: 0;
+    top: 60px;
+    width: 180px;
+    height: 100%;
+    background-color: white;
+    padding: 20px;
+}
+
+nav a {
+    display: block;
+    text-decoration: none;
+    color: black;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+nav a:hover {
+    background-color: #f0f0f0;
+}
+
+/* Video Grid - CSS Grid */
+main {
+    margin-left: 200px;
+    margin-top: 70px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.video-card {
+    background-color: white;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.video-card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.video-card h3 {
+    font-size: 16px;
+    margin: 10px 0 5px 0;
+}
+
+.video-card p {
+    font-size: 14px;
+    color: #606060;
+    margin: 2px 0;
+}
+
+.video-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    nav {
+        display: none;
+    }
+
+    main {
+        margin-left: 0;
+        grid-template-columns: 1fr;
+    }
+
+    .search-bar input {
+        width: 130px;
+    }
+
+    .logo img {
+        width: 80px;
+    }
+}

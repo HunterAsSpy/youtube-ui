@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY SUPER APP - Pro | By Taha</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;font-family:'Poppins',sans-serif}
+  body{background:linear-gradient(135deg,#0f172a,#1e40af,#06b6d4);min-height:100vh;margin:0;padding:16px;display:flex;justify-content:center}
+  .box{background:#ffffff;width:100%;max-width:460px;border-radius:26px;padding:0;overflow:hidden;box-shadow:0 25px 50px rgba(0,0,0,.35)}
+  .header{background:linear-gradient(135deg,#0f172a,#1e40af);padding:22px 20px 18px;text-align:center;color:white}
+  .header h2{margin:0;font-size:22px;letter-spacing:.5px;font-weight:800}
+  .header p{margin:4px 0 0;font-size:12px;opacity:.8}
+  .header .tag{display:inline-block;background:#22c55e;color:white;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;margin-top:10px}
+  .body{padding:18px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+  .tabs button{padding:12px 6px;border:2px solid #e2e8f0;border-radius:14px;background:#f8fafc;color:#0f172a;font-size:13px;font-weight:700;cursor:pointer}
+  .tabs button.active{background:#0f172a;color:white;border-color:#0f172a;box-shadow:0 8px 15px rgba(0,0,0,.15)}
+  .page{display:none;animation:fade .3s}
+  .page.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  label{color:#334155;font-size:12px;font-weight:700;display:block;margin:11px 0 4px}
+  input,select{width:100%;padding:12px;border-radius:12px;border:1.5px solid #e2e8f0;background:#f8fafc;color:#0f172a;outline:none;font-size:14px}
+  input:focus,select:focus{border-color:#2563eb;background:white}
+  .btn{width:100%;padding:14px;border:none;border-radius:13px;background:linear-gradient(135deg,#22c55e,#16a34a);color:white;font-size:16px;font-weight:800;margin-top:14px;cursor:pointer;box-shadow:0 8px 15px rgba(34,197,94,.3)}
+  .btn:active{transform:scale(.98)}
+  .btn.blue{background:linear-gradient(135deg,#2563eb,#1d4ed8);box-shadow:0 8px 15px rgba(37,99,235,.3)}
+  .result{background:#ecfdf5;border:2px dashed #22c55e;color:#14532d;padding:14px;border-radius:13px;text-align:center;font-size:16px;font-weight:700;margin-top:14px;white-space:pre-line;line-height:1.6}
+  .marksheet-result{background:#f8fafc;border:2px solid #0f172a;color:#0f172a;padding:16px;border-radius:14px;margin-top:14px;font-size:14px;line-height:1.8}
+  .grade{font-size:32px;text-align:center;font-weight:900;color:#16a34a;margin-top:6px}
+  table{width:100%;border-collapse:collapse;margin-top:12px;background:#f8fafc;border-radius:12px;overflow:hidden}
+  td{padding:11px;border-bottom:1px solid #e2e8f0;color:#0f172a;text-align:center;font-size:14px}
+  td b{color:#2563eb}
+  .two{display:flex;gap:10px}.two>div{flex:1}
+  .footer{text-align:center;font-size:11px;color:#94a3b8;padding:0 0 16px}
+  @media print{body *{visibility:hidden}.marksheet-result,.marksheet-result *{visibility:visible}.marksheet-result{position:absolute;left:0;top:0;width:100%;border:none}}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="header">
+    <h2>⭐ MY SUPER APP</h2>
+    <p>Calculator • Marksheet • Table • Square / Cube</p>
+    <span class="tag">✦ PRO VERSION • BY TAHA HASSAN ✦</span>
+  </div>
+
+<div class="body">
+  <div class="tabs">
+    <button class="active" onclick="show('calc',this)">🧮 Calculator</button>
+    <button onclick="show('mark',this)">📄 Marksheet</button>
+    <button onclick="show('table',this)">✖️ Table</button>
+    <button onclick="show('sq',this)">🔲 Sq / Cube</button>
+  </div>
+
+  <!-- CALCULATOR -->
+  <div id="calc" class="page active">
+    <label>Select Operation:</label>
+    <select id="calcChoice">
+      <option value="1">Multiplication ( × )</option>
+      <option value="2">Division ( ÷ )</option>
+      <option value="3">Addition ( + )</option>
+      <option value="4">Subtraction ( - )</option>
+      <option value="5">Percentage ( % )</option>
+      <option value="6">Remainder</option>
+    </select>
+    <div class="two"><div><label>A / Total Marks:</label><input type="number" id="c1" placeholder="Enter A"></div><div><label>B / Obtained:</label><input type="number" id="c2" placeholder="Enter B"></div></div>
+    <button class="btn" onclick="doCalc()">Calculate =</button>
+    <div class="result" id="calcRes">Result yahan aayega ✨</div>
+  </div>
+
+  <!-- MARKSHEET -->
+  <div id="mark" class="page">
+    <div class="two"><div><label>Group:</label><input id="mGroup" placeholder="e.g Pre-Medical"></div>
+    <div><label>Roll No:</label><input id="mRoll" placeholder="Roll No"></div></div>
+    <label>Enrolment / Reg No:</label><input id="mEnrol" placeholder="Enrolment No">
+    <label>Name:</label><input id="mName" placeholder="Your Name">
+    <label>Father Name:</label><input id="mFather" placeholder="Father Name">
+    <label>College / Private:</label><input id="mCollege" placeholder="College Name">
+    <label>Urdu (out of 100):</label><input type="number" id="urdu" placeholder="0-100">
+    <label>English (out of 100):</label><input type="number" id="english" placeholder="0-100">
+    <label>Pakistan Studies (out of 50):</label><input type="number" id="pst" placeholder="0-50">
+    <label>Chemistry (out of 85):</label><input type="number" id="chem" placeholder="0-85">
+    <label>Chemistry Practical (out of 15):</label><input type="number" id="chemp" placeholder="0-15">
+    <label>Physics (out of 85):</label><input type="number" id="phy" placeholder="0-85">
+    <label>Physics Practical (out of 15):</label><input type="number" id="phyp" placeholder="0-15">
+    <label>Mathematics (out of 100):</label><input type="number" id="maths" placeholder="0-100">
+    <label>Total Marks:</label><input type="number" id="mTotal" value="550">
+    <button class="btn blue" onclick="doMarksheet()">Show Result 📄</button>
+    <button class="btn" onclick="window.print()" style="background:#f59e0b;box-shadow:0 8px 15px rgba(245,158,11,.3)">🖨️ Print Marksheet</button>
+    <div id="markRes"></div>
+  </div>
+
+  <!-- TABLE -->
+  <div id="table" class="page">
+    <label>Table Of:</label><input type="number" id="tNum" placeholder="e.g 7" value="7">
+    <label>Upto:</label><select id="tUpto"><option value="10">Upto 10</option><option value="20">Upto 20</option><option value="50">Upto 50</option></select>
+    <button class="btn" onclick="doTable()">Show Table</button>
+    <div id="tableRes"></div>
+  </div>
+
+  <!-- SQUARE / CUBE -->
+  <div id="sq" class="page">
+    <label>Select:</label>
+    <select id="sqChoice"><option value="1">Square ( x² )</option><option value="2">Cube ( x³ )</option></select>
+    <label>Number:</label><input type="number" id="sqNum" placeholder="Enter Number">
+    <button class="btn" onclick="doSq()">Calculate</button>
+    <div class="result" id="sqRes">Result yahan aayega ✨</div>
+  </div>
+</div>
+<p class="footer">Made with ❤️ by Taha Hassan • v3.0 Pro</p>
+</div>
+
+<script>
+function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.add('active');btn.classList.add('active');}
+function doCalc(){
+  let c=document.getElementById("calcChoice").value;
+  let a=parseFloat(document.getElementById("c1").value);
+  let b=parseFloat(document.getElementById("c2").value);
+  let r="";
+  if(c=="1") r=a+" × "+b+" = "+(a*b);
+  else if(c=="2") r=a+" ÷ "+b+" = "+(a/b).toFixed(2);
+  else if(c=="3") r=a+" + "+b+" = "+(a+b);
+  else if(c=="4") r=a+" - "+b+" = "+(a-b);
+  else if(c=="5") r="Percentage: "+(b/a*100).toFixed(2)+"%";
+  else if(c=="6") r=a+" % "+b+" = "+(a%b)+"R";
+  document.getElementById("calcRes").innerText=r;
+}
+function doMarksheet(){
+  let g=(id)=>parseFloat(document.getElementById(id).value)||0;
+  let obt=g("urdu")+g("english")+g("pst")+g("chem")+g("chemp")+g("phy")+g("phyp")+g("maths");
+  let total=g("mTotal")||550;
+  let perc=obt/total*100;
+  let grade = perc>=80?"A+":perc>=70?"A":perc>=60?"B":perc>=50?"C":perc>=40?"D":"FAIL";
+  let remark = perc>=80?"Excellent! Mashallah 🌟":perc>=60?"Very Good! Keep it up 👍":perc>=40?"Pass - Mehnat jari rakho 💪":"Fail - Haar mat mano!";
+  let name=document.getElementById("mName").value||"-";
+  let fname=document.getElementById("mFather").value||"-";
+  let roll=document.getElementById("mRoll").value||"-";
+  let group=document.getElementById("mGroup").value||"-";
+  let college=document.getElementById("mCollege").value||"-";
+  document.getElementById("markRes").innerHTML=`<div class="marksheet-result"><div style="text-align:center"><b style="font-size:16px">BOARD OF INTERMEDIATE EDUCATION</b><br><small>${group} | Roll No: ${roll}</small></div><hr><b>Name:</b> ${name}<br><b>Father Name:</b> ${fname}<br><b>College:</b> ${college}<br><hr><b>Urdu:</b> ${g("urdu")} / 100<br><b>English:</b> ${g("english")} / 100<br><b>PST:</b> ${g("pst")} / 50<br><b>Chemistry:</b> ${g("chem")} / 85<br><b>Chem Practical:</b> ${g("chemp")} / 15<br><b>Physics:</b> ${g("phy")} / 85<br><b>Physics Practical:</b> ${g("phyp")} / 15<br><b>Maths:</b> ${g("maths")} / 100<hr><b>Obtained:</b> ${obt} / ${total}<br><b>Percentage:</b> ${perc.toFixed(2)}%<div class="grade">GRADE: ${grade}</div><p style="text-align:center;font-size:12px;color:#64748b;margin:0">${remark}</p></div>`;
+}
+function doTable(){
+  let n=parseInt(document.getElementById("tNum").value);
+  let upto=parseInt(document.getElementById("tUpto").value)||10;
+  let html="<table>";
+  for(let i=1;i<=upto;i++){html+=`<tr><td>${n} × ${i} =</td><td><b>${n*i}</b></td></tr>`;}
+  html+="</table>";
+  document.getElementById("tableRes").innerHTML=html;
+}
+function doSq(){
+  let c=document.getElementById("sqChoice").value;
+  let a=parseFloat(document.getElementById("sqNum").value);
+  let r = c=="1" ? a+" × "+a+" = "+(a*a) : a+" × "+a+" × "+a+" = "+(a*a*a);
+  document.getElementById("sqRes").innerText=r;
+}
+</script>
+</body>
+</html>
